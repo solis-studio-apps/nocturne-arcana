@@ -1787,7 +1787,7 @@
         <p class="la-lock-error" id="laLockError" role="alert" aria-live="assertive"></p>
         <button type="submit" id="laLockSubmit" class="la-lock-btn">🔓 입장하기</button>
       </form>
-      <p class="la-lock-note">처음 한 번 코드를 입력하면<br/>이 기기에서는 다시 묻지 않아요.</p>
+      <p class="la-lock-note">처음 등록한 기기 2대까지는 다시 묻지 않아요.</p>
     </div>
   </div>
   <script>
@@ -1876,7 +1876,7 @@
       }
 
       // Supabase verify_and_claim_code RPC
-      // -> { ok:true, status:'claimed'|'reverified' } | { ok:false, reason:'invalid'|'already_used' } | { net:true }
+      // -> { ok:true, status:'claimed'|'reverified', used_devices, max_devices } | { ok:false, reason:'invalid'|'already_used' } | { net:true }
       function verifyCode(code, deviceId) {
         return fetch(SB_URL + "/rest/v1/rpc/verify_and_claim_code", {
           method: "POST",
@@ -1982,7 +1982,7 @@
             return;
           }
           if (r && r.reason === "already_used") {
-            fail("이미 다른 기기에서 사용된 코드예요.");
+            fail("이미 허용된 기기 수(" + ((r && r.max_devices) || 2) + "대)를 모두 사용한 코드예요.");
             input.value = "";
             return;
           }
