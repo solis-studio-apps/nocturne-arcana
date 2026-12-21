@@ -1,5 +1,5 @@
 /* 녹턴 아르카나 service worker: network first, cache fallback (offline ready) */
-const CACHE_NAME = "nocturne-arcana-v2";
+const CACHE_NAME = "nocturne-arcana-v3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

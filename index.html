@@ -936,6 +936,23 @@
     margin-bottom: 12px;
     word-break: keep-all;
   }
+  .mode-note .mn-lead {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.62;
+    font-weight: 800;
+    color: #3b2461;
+    word-break: keep-all;
+  }
+  .mode-note .mn-detail {
+    margin: 8px 0 0;
+    padding-top: 8px;
+    border-top: 1px dashed #ddd0ee;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #54486d;
+    word-break: keep-all;
+  }
   .len-spread-row, .ich-mode-row { grid-template-columns: repeat(2, 1fr); }
   .slot-card { min-height: 136px; }
   .slot-card .media-face { min-height: 74px; }
@@ -2065,6 +2082,9 @@
           <span>역방향 카드도 함께 뽑을까요?</span>
           <button type="button" id="revToggleBtn" class="toggle-pill on">정·역방향 모두</button>
         </div>
+        <div class="mode-note">
+          <p class="mn-lead">그림과 상징으로 지금 내 마음, 상대방의 속마음, 앞으로의 흐름을 깊이 읽어내는 대표적인 카드 점술이에요. 궁금한 질문을 떠올리고 카드를 뽑아 보세요.</p>
+        </div>
 
         <button type="button" id="startShuffleBtn" class="primary-btn">🔮 78장 섞고 카드 뽑기</button>
       </div>
@@ -2136,7 +2156,10 @@
           <button type="button" class="spread-btn" data-lenspread="3">⏳ 3장 흐름<small>앞 · 중심 · 뒤</small></button>
         </div>
         <input type="text" id="lenQuestionInput" class="q-input" placeholder="질문을 적어 보세요 (비워도 돼요)" />
-        <div class="mode-note">레노먼드는 카드를 거꾸로 보지 않습니다. 36장의 그림 상징과 키워드, 그리고 이웃한 카드와의 조합으로 답을 읽습니다.</div>
+        <div class="mode-note">
+          <p class="mn-lead">편지·열쇠·반지처럼 익숙한 사물 그림으로 현실적인 사건과 결과를 직설적으로 짚어주는 카드예요. 구체적인 고민이 있을 때 특히 잘 맞아요.</p>
+          <p class="mn-detail">레노먼드는 카드를 거꾸로 보지 않습니다. 36장의 그림 상징과 키워드, 그리고 이웃한 카드와의 조합으로 답을 읽습니다.</p>
+        </div>
         <button type="button" id="lenStartBtn" class="primary-btn">🃏 36장 섞고 카드 뽑기</button>
       </div>
       <div id="lenPickBox" class="hidden">
@@ -2188,7 +2211,10 @@
           <button type="button" class="spread-btn" data-oraspread="3">⏳ 3장 뽑기<small>내 마음 · 숨은 뜻 · 방향</small></button>
         </div>
         <input type="text" id="oraQuestionInput" class="q-input" placeholder="질문을 적어 보세요 (비워도 돼요)" />
-        <div class="mode-note">달과 밤, 계절과 자연, 내면의 목소리, 길과 행동 — 4가지 주제 40장의 오라클 카드가 지금 필요한 위로와 방향을 건넵니다.</div>
+        <div class="mode-note">
+          <p class="mn-lead">정해진 틀이나 무거운 해석 없이, 지금 나에게 가장 필요한 위로와 따뜻한 조언·확언을 건네주는 힐링 카드예요.</p>
+          <p class="mn-detail">달과 밤, 계절과 자연, 내면의 목소리, 길과 행동 — 4가지 주제 40장의 오라클 카드가 지금 필요한 위로와 방향을 건넵니다.</p>
+        </div>
         <button type="button" id="oraStartBtn" class="primary-btn">🌙 40장 섞고 카드 뽑기</button>
       </div>
       <div id="oraPickBox" class="hidden">
@@ -2245,7 +2271,10 @@
           <span>역방향(메르크스타브)도 함께 볼까요?</span>
           <button type="button" id="runRevToggle" class="toggle-pill on">역방향 포함</button>
         </div>
-        <div class="mode-note">엘더 푸타르크 24개 룬 전체를 담았습니다. 대칭형 룬 9개(게보·하갈라즈·나우디즈·이사·예라·에이와즈·소윌로·잉그와즈·다가지)는 역방향이 없습니다.</div>
+        <div class="mode-note">
+          <p class="mn-lead">고대 북유럽 문자가 새겨진 24개의 돌을 주머니에서 꺼내, 지금 상황의 핵심 기운과 행동 방향을 묵직하게 짚어보는 점술이에요.</p>
+          <p class="mn-detail">엘더 푸타르크 24개 룬 전체를 담았습니다. 대칭형 룬 9개(게보·하갈라즈·나우디즈·이사·예라·에이와즈·소윌로·잉그와즈·다가지)는 역방향이 없습니다.</p>
+        </div>
         <div class="pouch-stage">
           <div class="rune-pouch" id="runePouch"><span>🪨</span></div>
           <div class="pouch-hint" id="runePouchHint">주머니를 흔들어 섞은 뒤 룬 스톤을 꺼냅니다</div>
@@ -2282,7 +2311,10 @@
       <div id="ichSetupBox" class="panel">
         <div class="panel-title"><span>☯️ 동전 세 개로 괘를 세웁니다</span></div>
         <input type="text" id="ichQuestionInput" class="q-input" placeholder="질문을 적어 보세요 (비워도 돼요)" />
-        <div class="mode-note">동전 앞면은 3, 뒷면은 2입니다. 세 동전의 합이 6(노음·변효)이면 양으로 바뀌고, 9(노양·변효)이면 음으로 바뀝니다. 변효가 있으면 본괘와 함께 지괘도 읽습니다.</div>
+        <div class="mode-note">
+          <p class="mn-lead">동전 3개를 6번 던져 지금이 나아갈 때인지 기다릴 때인지 읽는 동양의 고전 점술이에요. (앞면 3·뒷면 2로 계산해 합이 6·9면 변효가 나와 본괘와 지괘를 함께 봐요)</p>
+          <p class="mn-detail">동전 앞면은 3, 뒷면은 2입니다. 세 동전의 합이 6(노음·변효)이면 양으로 바뀌고, 9(노양·변효)이면 음으로 바뀝니다. 변효가 있으면 본괘와 함께 지괘도 읽습니다.</p>
+        </div>
         <div class="spread-row ich-mode-row">
           <button type="button" class="spread-btn active" id="ichModeStep">🪙 한 효씩 6번 던지기<small>차분하게 한 번씩</small></button>
           <button type="button" class="spread-btn" id="ichModeBulk">⚡ 한 번에 6효 뽑기<small>빠르게 한 번에</small></button>
